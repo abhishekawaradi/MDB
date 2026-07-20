@@ -1,0 +1,7 @@
+use CollegeDB
+db.students.insertMany([{sid:101,name:"Abhishek",marks:[{subject:"Math", score:85},{subject:"DBMS", score:75},{subject:"OS", score:65}]},
+{sid:102,name:"Akash",marks:[{subject:"Math", score:75},{subject:"DBMS", score:65},{subject:"OS", score:55}]},
+{sid:103,name:"Ash",marks:[{subject:"Math", score:65},{subject:"DBMS", score:55},{subject:"OS", score:45}]}])
+db.students.find({"marks.subject":"Math"},{"marks.$":1, name:1})
+db.students.find({},{marks:{$elemMatch:{score:{$gt:90}}},name:1})
+db.students.find({},{name:1,marks:{$slice:2}})

@@ -1,0 +1,15 @@
+use CollegeDB
+db.students.insertMany([{sid:101,name:"Abhishek",branch:"CSE",marks:85,skills:["C","Java","MongoDB"]},
+{sid:102,name:"Akash",branch:"CSE-AIML",marks:75,skills:["C","Java"]},
+{sid:103,name:"Ash",branch:"AIML",marks:65,email:"ash@gmail.com",skills:["C","MongoDB"]}])
+db.students.createIndex({sid:1},{unique:true})
+db.students.createIndex({email:1},{sparse:true})
+db.students.createIndex({branch:1,marks:-1})
+db.students.createIndex({skills:1})
+db.students.getIndexes()
+db.students.find({sid:101})
+db.students.find({email:"ash@gmail.com"})
+db.students.find({branch:"CSE"}).sort({marks:-1})
+db.students.find({skills:"MongoDB"})
+db.students.find({sid:101}).explain("executionStats")
+db.students.find({branch:"CSE"}).sort({marks:-1}).explain("executionStats")

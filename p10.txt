@@ -1,0 +1,6 @@
+use CollegeDB
+db.catalog.insertMany([{pid:101,name:"Laptop",description:"Gaming laptop"},
+{pid:102,name:"Mobile",description:"Android mobile"},
+{pid:103,name:"Headphones",description:"Wireless Bluetooth headphones with noise cancellation"}])
+db.catalog.createIndex({description:"text"})
+db.catalog.aggregate([{$match:{$text:{$search:"laptop"}}},{$project:{_id:0,pid:1,name:1,description:1,score:{$meta:"textScore"}}},{$sort:{score:{$meta:"textScore"}}}])

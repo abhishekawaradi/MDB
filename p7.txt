@@ -1,0 +1,9 @@
+use sample_airbnb
+db.listingsAndReviews.insertMany([{listing_url: "https://airbnb.com/clg/1001",name: "AMC",address: {street: "Bannerghata Road",suburb: "Kalkere",government_area: "Bangalore South",market: "Bangalore",country: "India"},host: {host_id: 101,host_name: "Abhishek",host_picture_url: "https://example.com/host1.jpg"}},
+{listing_url: "https://airbnb.com/clg/1002",name: "T John",address: {street: "Bannerghata Road",suburb: "Nice Road",government_area: "Bangalore South",market: "Bangalore",country: "India"},host: {host_id: 102,host_name: "Akash",host_picture_url: "https://example.com/host2.jpg"}},
+{listing_url: "https://airbnb.com/clg/1003",name: "Dental Collage",address: {street: "Bannerghata Road",suburb: "Bannerghata",government_area: "Bangalore South",market: "Bangalore",country: "India"},host: {host_id: 103,host_name: "Ash",host_picture_url: ""}}])
+db.listingsAndReviews.find({"host.host_picture_url": { $exists: true, $ne: "" }},{_id: 0,listing_url: 1,name: 1,address: 1,"host.host_picture_url": 1})
+use EcommerceDB
+db.ecommerce.insertMany([{productId: 101,productName: "Laptop",category: "Electronics",price: 56000,rating: 5},
+{productId: 102,productName: "Mobile",category: "Electronics",price: 28000,rating: 4},{productId: 103,productName: "Headphones",category: "Electronics",price: 14000,rating:3}])
+db.ecommerce.aggregate([{$group: {_id: "$rating",TotalReviews: { $sum: 1 }}},{$sort: { _id: -1 }}])

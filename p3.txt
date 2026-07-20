@@ -1,0 +1,15 @@
+use CollegeDB
+db.places.insertMany([{place:"Bangalore",population:85,rating:4.5,location:{type:"Point",coordinates:[77.54321,12.9879]},flags:5},
+{place:"Mysore",population:75,rating:4.4,location:{type:"Point",coordinates:[76.65432,12.8765]},flags:4},
+{place:"Hubli",population:65,rating:4.2,location:{type:"Point",coordinates:[75.76543,12.7654]},flags:3}])
+db.places.createIndex({location:"2dsphere"})
+db.places.find({population:{$gt:80}})
+db.places.find({population:{$lt:80}})
+db.places.find({rating:{$gte:4.5}})
+db.places.find({place:{$eq:"Mysore"}})
+db.places.find({place:{$ne:"Hubli"}})
+db.places.find({$and:[{population:{$gt:70}},{rating:{$gte:4.5}}]})
+db.places.find({$or:[{place:"Hubli"},{rating:{$gt:4.4}}]})
+db.places.find({rating:{$not:{$lt:4.5}}})
+db.places.find({location:{$near:{$geometry:{type:"Point",coordinates:[77.65432,12.8765]},$maxDistance:200000}}})
+db.places.find({flags:{$bitsAllSet:[0]}})

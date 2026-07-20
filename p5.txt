@@ -1,0 +1,11 @@
+use CollegeDB
+db.students.insertMany([{sid:101,name:"Abhishek",age:20,branch:"CSE",marks:85},{sid:102,name:"Akash",age:21,branch:"CSE-AIML",marks:75},
+{sid:103,name:"Ash",age:20,branch:"AIML",marks:65},{sid:104,name:"Amith",age:21,branch:"CSE",marks:55},
+{sid:105,name:"Bhargav",age:20,branch:"CSE-AIML",marks:45}])
+db.students.aggregate([{$group:{_id:null,AverageMarks:{$avg:"$marks"}}}])
+db.students.aggregate([{$group:{_id:null,MinimumMarks:{$min:"$marks"}}}])
+db.students.aggregate([{$group:{_id:null,MaximumMarks:{$max:"$marks"}}}])
+db.students.aggregate([{$group:{_id:"$branch",StudentNames:{$push:"$name"}}}])
+db.students.aggregate([{$group:{_id:null,Branches:{$addToSet:"$branch"}}}])
+db.students.aggregate([{$group:{_id:"$branch",TotalStudents:{$sum:1}}}])
+db.students.aggregate([{$group:{_id:"$branch",TotalMarks:{$sum:"$marks"}}}])
